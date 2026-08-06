@@ -1,19 +1,19 @@
-// ST7789 240 x 240 display with no chip select line
 #define ST7789_DRIVER     // Configure all registers
+#define USE_HSPI_PORT
 
 #define TFT_WIDTH  240
-#define TFT_HEIGHT 240
+#define TFT_HEIGHT 320
 
 // #define TFT_RGB_ORDER TFT_RGB  // Colour order Red-Green-Blue
 #define TFT_RGB_ORDER TFT_BGR  // Colour order Blue-Green-Red
 
-// Generic ESP32 setup
-#define TFT_MISO 19
-#define TFT_MOSI 23
-#define TFT_SCLK 18
-#define TFT_CS    -1 // Not connected
-#define TFT_DC    2
-#define TFT_RST   4  // Connect reset to ensure display initialises
+// Pin setup
+#define TFT_MISO 15
+#define TFT_MOSI 6
+#define TFT_SCLK 7
+#define TFT_CS   4
+#define TFT_DC   5
+#define TFT_RST   -1  // Connect reset to ensure display initialises
 
 #define LOAD_GLCD   // Font 1. Original Adafruit 8 pixel font needs ~1820 bytes in FLASH
 #define LOAD_FONT2  // Font 2. Small 16 pixel high font, needs ~3534 bytes in FLASH, 96 characters
@@ -34,4 +34,4 @@
 
 #define SPI_TOUCH_FREQUENCY  2500000
 
-// #define SUPPORT_TRANSACTIONS
+#define SUPPORT_TRANSACTIONS

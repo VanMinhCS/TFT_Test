@@ -1,1 +1,1 @@
-Testing TFT Screen 1.3 inch using driver ST7789
+Testing TFT Screen 2.8 inch using driver ST7789

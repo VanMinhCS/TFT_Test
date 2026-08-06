@@ -5,40 +5,34 @@
 
 TFT_eSPI tft = TFT_eSPI();
 
-uint8_t count = 0;
-const uint8_t buttonPin = 0;
-bool buttonPressed = false;
-unsigned long lastDebounceTime = 0;
-const unsigned long debounceDelay = 200;
-
-void ICACHE_RAM_ATTR buttonISR() {
-  // Xử lý ngắt: đặt cờ khi nút được nhấn
-  if ((millis() - lastDebounceTime) > debounceDelay) {
-    buttonPressed = true;
-    lastDebounceTime = millis();
-  }
-}
-
 void setup() {
   Serial.begin(115200);
-  pinMode(buttonPin, INPUT_PULLUP);
+
+  Serial.println("Before tft.init()");
 
   tft.init();
+  Serial.println("After tft.init()");
   tft.setSwapBytes(true); // Important
-  tft.setRotation(0);
+  tft.invertDisplay(false); // Important too, idk why but it has to ¯\_(ツ)_/¯
+  tft.setRotation(2);
   tft.fillScreen(TFT_BLACK);
   tft.pushImage(0, 0, 240, 240, myBitmapallArray[0]);
-
-  attachInterrupt(digitalPinToInterrupt(buttonPin), buttonISR, FALLING);
 
   Serial.print("Hello\n");
 }
 
 void loop() {
-  if (buttonPressed) {
-    buttonPressed = false;
-    count++;
-    if (count >= myBitmapallArray_LEN) count = 0;
-    tft.pushImage(0, 0, 240, 240, myBitmapallArray[count]);
-  }
+  
+  // tft.fillScreen(TFT_RED);
+  // Serial.println("RED");
+  // delay(1000);
+  // tft.fillScreen(TFT_GREEN);
+  // Serial.println("GREEN");
+  // delay(1000);
+  // tft.fillScreen(TFT_BLUE);
+  // Serial.println("BLUE");
+  // delay(1000);
+  // tft.fillScreen(TFT_BLACK);
+  // Serial.println("BLACK");
+  // delay(2000);
 }
